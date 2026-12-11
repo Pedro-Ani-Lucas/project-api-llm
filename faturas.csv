@@ -1,0 +1,8 @@
+nota_fiscal,emissao,vencimento,valor,portador,cliente
+NF-1001,2026-11-10,2026-12-15,1500.50,BCO BRASIL S.A.,Tech Solutions Ltda
+NF-1002,2026-11-12,2026-12-20,3200.00,Banco do Brasil,TECH SOLUTIONS
+NF-1003,2026-11-15,2027-01-10,850.75,Itau Unibanco,Comercio Silva ME
+NF-1004,2026-11-18,2027-01-15,4100.00,,Silva Comercio
+NF-1005,2026-12-01,2026-12-28,950.25,BB - C/C,Padaria Central
+NF-1006,2026-12-03,2027-02-05,2750.00,BCO ITAU,Mercado Bom Preco
+NF-1007,2026-12-05,2027-01-22,1200.00,   ,Padaria Central Ltda
