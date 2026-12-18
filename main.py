@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 import csv
+from collections import defaultdict
 
 import os
 import json
@@ -59,7 +60,25 @@ response = client.models.generate_content(
     ),
 )
 
-dados_limpos = response.parsed
-for item in dados_limpos.items:
-    print(item)
+clean_datas = {item.invoice: item for item in response.parsed.items}
 
+totals_per_month = defaultdict(float)
+details_invoices = []
+
+with open('invoices.cs', encoding='utf-8') as f:
+    for row in csv.DictReader(f):
+        nf = row['nota_fiscal']
+        ano_mes = row['vencimento'][:7] # '2026-12-15' -> '2026-12'
+        valor = float(row['valor'])
+
+        totals_per_month[ano_mes] += valor
+
+        clean_nf = clean_datas.get(nf)
+        if clean_nf:
+            details_invoices.append({
+                "invoices": nf,
+                "due_date": row['vencimento'],
+                "amount": valor,
+                "carrier": clean_nf.standardized_carrier,
+                "client": clean_nf.standardized_client, 
+            })
