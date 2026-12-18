@@ -35,7 +35,7 @@ with open('invoices.csv', encoding='utf-8') as archive:
 
 client = genai.Client()
 
-promtp = f"""
+prompt = f"""
 Você é um especialista em limpeza de dados financeiros (Contas a Receber).
 Analise a lista de faturas abaixo e padronize os nomes de 'portador'e 'cliente'.
 
@@ -47,3 +47,18 @@ Regras:
 Dados brutos: 
 {json.dumps(result, ensure_ascii=False)}
 """
+
+response = client.models.generate_content(
+    model="gemini-3.5-flash-lite",
+    contents=prompt,
+    config=types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=ListInvoices,
+        temperature=0.0,
+    ),
+)
+
+dados_limpos = response.parsed
+for item in dados_limpos.items:
+    print(item)
+
