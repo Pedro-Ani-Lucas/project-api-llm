@@ -34,3 +34,16 @@ with open('invoices.csv', encoding='utf-8') as archive:
     #print(r)
 
 client = genai.Client()
+
+promtp = f"""
+Você é um especialista em limpeza de dados financeiros (Contas a Receber).
+Analise a lista de faturas abaixo e padronize os nomes de 'portador'e 'cliente'.
+
+Regras: 
+1. Unifique variações da mesma instituição financeira (ex: 'BCO BRASIL S.A. ', 'BB - C/C' -> 'Banco do Brasil).
+2. Unifique variações do mesmo cliente (ex: 'TECH SOLUTIONS', 'Tech Solutions Ltda' -> 'Tech Solutions Ltda').
+3. Se 'portador' estiver vazio ou contiver apenas espaços, preencha exatamente com 'Não informado'.
+
+Dados brutos: 
+{json.dumps(result, ensure_ascii=False)}
+"""
