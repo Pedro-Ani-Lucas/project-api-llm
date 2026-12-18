@@ -43,6 +43,7 @@ Regras:
 1. Unifique variações da mesma instituição financeira (ex: 'BCO BRASIL S.A. ', 'BB - C/C' -> 'Banco do Brasil).
 2. Unifique variações do mesmo cliente (ex: 'TECH SOLUTIONS', 'Tech Solutions Ltda' -> 'Tech Solutions Ltda').
 3. Se 'portador' estiver vazio ou contiver apenas espaços, preencha exatamente com 'Não informado'.
+4. Unifique variações do mesmo cliente que estão com nomes invertidos (ex: 'Comercio Silva ME', 'Silva Comercio' -> 'Comercio Silva ME').
 
 Dados brutos: 
 {json.dumps(result, ensure_ascii=False)}
