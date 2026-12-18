@@ -1,0 +1,16 @@
+{
+  "by_month": [
+    {
+      "name": "2026-12",
+      "amounts_receivable": 5650.75
+    },
+    {
+      "name": "2027-01",
+      "amounts_receivable": 6150.75
+    },
+    {
+      "name": "2027-02",
+      "amounts_receivable": 2750.0
+    }
+  ]
+}

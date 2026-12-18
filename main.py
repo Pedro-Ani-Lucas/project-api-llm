@@ -65,7 +65,7 @@ clean_datas = {item.invoice: item for item in response.parsed.items}
 totals_per_month = defaultdict(float)
 details_invoices = []
 
-with open('invoices.cs', encoding='utf-8') as f:
+with open('invoices.csv', encoding='utf-8') as f:
     for row in csv.DictReader(f):
         nf = row['nota_fiscal']
         ano_mes = row['vencimento'][:7] # '2026-12-15' -> '2026-12'
@@ -82,3 +82,18 @@ with open('invoices.cs', encoding='utf-8') as f:
                 "carrier": clean_nf.standardized_carrier,
                 "client": clean_nf.standardized_client, 
             })
+
+final_result = { 
+    "by_month": [
+        {
+            "name": mes,
+            "amounts_receivable": round(total, 2)
+        }
+        for mes, total in sorted(totals_per_month.items())
+    ]
+}
+
+with open('output.json', 'w', encoding='utf-8') as f:
+    json.dump(final_result, f, ensure_ascii=False, indent=2)
+
+print(json.dumps(final_result, f, ensure_ascii=False, indent=2))
