@@ -7,6 +7,8 @@ import json
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from google.genai.errors import APIError
+import time
 
 load_dotenv()
 
@@ -50,9 +52,28 @@ Dados brutos:
 {json.dumps(result, ensure_ascii=False)}
 """
 
-response = client.models.generate_content(
+def call_gemini_with_retry(client, model, prompt, config, max_attempts=3, initial_wait=2):
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return client.models.generate_content(
+                model=model,
+                contents=prompt,
+                config=config
+            )
+        except APIError as e:
+            # 503 = Servidor sobrecarregado | 429 = limite de taxa temporário
+            if getattr(e, "code", None) in (429, 503) and attempt < max_attempts:
+                waiting_time = initial_wait * (2 ** (attempt - 1))
+                print(f"[Warning] Error {e.code} on attempt {attempt}/{max_attempts}."
+                    f"Waiting {waiting_time}s before retrying...")
+                time.sleep(waiting_time)
+            else:
+                raise
+
+response = call_gemini_with_retry(
+    client=client,
     model="gemini-3.5-flash-lite",
-    contents=prompt,
+    prompt=prompt,
     config=types.GenerateContentConfig(
         response_mime_type="application/json",
         response_schema=ListInvoices,
