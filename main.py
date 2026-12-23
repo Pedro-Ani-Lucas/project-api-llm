@@ -80,6 +80,8 @@ response = call_gemini_with_retry(
         temperature=0.0,
     ),
 )
+#for item in response.parsed.items:
+    #print(item)
 
 clean_datas = {item.invoice: item for item in response.parsed.items}
 
@@ -117,4 +119,4 @@ final_result = {
 with open('output.json', 'w', encoding='utf-8') as f:
     json.dump(final_result, f, ensure_ascii=False, indent=2)
 
-print(json.dumps(final_result, f, ensure_ascii=False, indent=2))
+print(json.dumps(final_result, ensure_ascii=False, indent=2))

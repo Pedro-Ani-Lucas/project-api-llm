@@ -1,16 +1,28 @@
 {
   "by_month": [
     {
+      "name": "2026-11",
+      "amounts_receivable": 5551.25
+    },
+    {
       "name": "2026-12",
-      "amounts_receivable": 5650.75
+      "amounts_receivable": 16291.15
     },
     {
       "name": "2027-01",
-      "amounts_receivable": 6150.75
+      "amounts_receivable": 19011.3
     },
     {
       "name": "2027-02",
-      "amounts_receivable": 2750.0
+      "amounts_receivable": 17841.75
+    },
+    {
+      "name": "2027-03",
+      "amounts_receivable": 25371.0
+    },
+    {
+      "name": "2027-04",
+      "amounts_receivable": 13601.4
     }
   ]
 }
