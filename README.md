@@ -52,7 +52,7 @@ CSV Bruto ─▶ [1. LLM: Limpeza & Padronização] ─▶ Mapa em O(1) ─▶ [
    python main.py
    ```
 
-## Exemplo de Saída (`resultado.json`)
+## Exemplo de Saída (`output.json`)
 
 ```json
 {
